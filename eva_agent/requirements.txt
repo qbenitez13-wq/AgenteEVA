@@ -1,0 +1,23 @@
+# Core Agent Framework
+langgraph>=0.0.10
+langchain-ollama>=0.0.1
+
+# Data Processing
+pandas>=2.0.0
+openpyxl>=3.1.0
+
+# Visualization
+matplotlib>=3.7.0
+plotly>=5.15.0
+
+# UI
+streamlit>=1.25.0
+
+# Persistence
+sqlite3-api>=0.1.0  # Optional, usually standard lib but often listed for clarity
+
+# Reporting
+python-docx>=0.8.11
+
+# Configuration
+python-dotenv>=1.0.0

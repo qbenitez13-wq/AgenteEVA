@@ -1,0 +1,33 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Project Specific - Sensitive Financial Data
+*.db
+*.sqlite3
+eva_agent/data/*.sqlite3
+eva_agent/data/*.csv
+eva_agent/data/*.xlsx
+user_files/
+
+# Reports and Output
+*.docx
+*.pdf
+*.png
+*.jpg
+*.jpeg
+
+# IDEs
+.vscode/
+.idea/
+.DS_Store
