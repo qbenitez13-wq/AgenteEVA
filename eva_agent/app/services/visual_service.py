@@ -6,6 +6,7 @@ import numpy as np
 import os
 import uuid
 from typing import Dict, Any, List
+from eva_agent.config import settings
 
 class VisualsGenerator:
     """
@@ -23,8 +24,8 @@ class VisualsGenerator:
     BG_COLOR = '#ffffff'
     DPI = 150
 
-    def __init__(self, output_dir: str = 'outputs/visuals/'):
-        self.output_dir = output_dir
+    def __init__(self, output_dir: str = None):
+        self.output_dir = output_dir or os.path.join(settings.OUTPUT_DIR, 'visuals')
         os.makedirs(self.output_dir, exist_ok=True)
         self.uid = str(uuid.uuid4())[:8]
 

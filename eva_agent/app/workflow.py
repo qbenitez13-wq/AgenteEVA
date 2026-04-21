@@ -97,8 +97,8 @@ def create_eva_graph():
     workflow.add_edge("node_resultado_final", END)
 
     # 3. Configuración de Persistencia (Checkpoints)
-    # Nota: Usamos la ruta relativa para que se cree en el directorio de ejecución
-    conn = sqlite3.connect("eva_agent_checkpoints.sqlite3", check_same_thread=False)
+    # Nota: Usamos la ruta absoluta desde settings
+    conn = sqlite3.connect(settings.DB_PATH, check_same_thread=False)
     memory = SqliteSaver(conn)
     
     return workflow.compile(checkpointer=memory)

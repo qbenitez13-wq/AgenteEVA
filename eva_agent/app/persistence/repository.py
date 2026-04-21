@@ -3,6 +3,8 @@ import json
 import os
 from datetime import datetime
 from typing import List, Dict, Any, Optional
+from eva_agent.config import settings
+
 
 class EvaluacionRepository:
     """
@@ -10,8 +12,8 @@ class EvaluacionRepository:
     Implementa un esquema relacional para persistir y auditar la cadena de razonamiento y datos.
     """
     
-    def __init__(self, db_path: str = "eva_agent_checkpoints.sqlite3"):
-        self.db_path = db_path
+    def __init__(self, db_path: str = None):
+        self.db_path = db_path or settings.DB_PATH
         self._init_db()
 
     def _init_db(self):

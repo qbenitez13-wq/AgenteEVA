@@ -11,7 +11,7 @@ ollama = MockOllamaService() if USE_MOCK else OllamaService()
 
 def _load_prompt(filename: str, context: dict) -> str:
     """Carga un template y reemplaza marcadores {{ key }}."""
-    path = os.path.join("eva_agent/prompts", filename)
+    path = os.path.join(settings.PROMPTS_DIR, filename)
     with open(path, "r", encoding="utf-8") as f:
         template = f.read()
     

@@ -4,6 +4,7 @@ from docx import Document
 from docx.shared import Inches, Pt
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from typing import Dict, Any
+from eva_agent.config import settings
 
 def _add_heading(doc, text: str, level: int = 1):
     heading = doc.add_heading(text, level=level)
@@ -79,8 +80,8 @@ def generar_fase_1_tablas(state: Dict[str, Any]) -> str:
         
     doc.add_page_break()
     
-    os.makedirs("temp", exist_ok=True)
-    temp_path = "temp/informe_fase1.docx"
+    os.makedirs(settings.TEMP_DIR, exist_ok=True)
+    temp_path = os.path.join(settings.TEMP_DIR, "informe_fase1.docx")
     doc.save(temp_path)
     return temp_path
 
@@ -109,7 +110,7 @@ def generar_fase_2_graficos(state: Dict[str, Any], doc_path: str) -> str:
                 doc.add_paragraph(f"_[Gráfico no disponible: {os.path.basename(img_path)}]_")
                 
     doc.add_page_break()
-    temp_path2 = "temp/informe_fase2.docx"
+    temp_path2 = os.path.join(settings.TEMP_DIR, "informe_fase2.docx")
     doc.save(temp_path2)
     return temp_path2
 
@@ -156,11 +157,11 @@ def generar_fase_3_ensamblaje(state: Dict[str, Any], doc_path: str) -> str:
             for k, v in sector.items():
                 doc.add_paragraph(f"  • {k}: {v}")
     
-    os.makedirs("reportes", exist_ok=True)
+    os.makedirs(settings.REPORTS_DIR, exist_ok=True)
     empresa = "".join([c if c.isalnum() else "_" for c in state.get("empresa", "Empresa")])
     periodo_str = str(state.get('periodo', 'N_A'))
     periodo = "".join([c if c.isalnum() else "_" for c in periodo_str])
-    final_path = f"reportes/INFORME_EVA_{empresa}_{periodo}.docx"
+    final_path = os.path.join(settings.REPORTS_DIR, f"INFORME_EVA_{empresa}_{periodo}.docx")
     doc.save(final_path)
     return final_path
 
